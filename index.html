@@ -3,29 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LoL道場 用語Wiki ＆ 初心者チートシート</title>
+  <title>LoL道場 - 初心者レーンガイド ＆ リアルタイム用語Wiki</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=JetBrains+Mono:wght@600;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-main: #090c15;
-      --bg-sidebar: #0f1523;
-      --bg-card: #141c2e;
-      --bg-card-hover: #1c2740;
-      --bg-active: #202d4a;
-      --border-color: #1e2a42;
-      --border-accent: #c89b3c;
+      --bg-main: #060913;
+      --bg-card: #0d1322;
+      --bg-card-hover: #141d33;
+      --bg-panel: #0a0f1d;
+      --border-color: #1a2640;
+      --border-bright: #2a3c63;
       --gold-primary: #f0e6d2;
       --gold-accent: #c8aa6e;
-      --gold-glow: rgba(200, 170, 110, 0.25);
+      --gold-bright: #f3d789;
+      --gold-glow: rgba(200, 170, 110, 0.3);
       --cyan-accent: #0ac8b9;
-      --cyan-glow: rgba(10, 200, 185, 0.2);
+      --cyan-glow: rgba(10, 200, 185, 0.25);
       --red-accent: #e84057;
+      --red-glow: rgba(232, 64, 87, 0.25);
+      --pink-accent: #ff4655;
       --text-main: #f1f5f9;
       --text-sub: #94a3b8;
       --text-muted: #64748b;
-      --font-base: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-base: 'Inter', 'Noto Sans JP', -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
     }
 
@@ -44,77 +46,554 @@
       flex-direction: column;
       overflow: hidden;
       background-image: 
-        radial-gradient(circle at 10% 20%, rgba(10, 200, 185, 0.04) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(200, 155, 60, 0.04) 0%, transparent 40%);
+        radial-gradient(circle at 15% 15%, rgba(10, 200, 185, 0.05) 0%, transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(200, 170, 110, 0.05) 0%, transparent 45%);
     }
 
     /* ヘッダー */
     header {
-      background: var(--bg-sidebar);
+      background: var(--bg-panel);
       border-bottom: 1px solid var(--border-color);
-      padding: 12px 24px;
+      padding: 12px 28px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-shrink: 0;
-      z-index: 20;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+      z-index: 30;
     }
 
     .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
     }
 
     .badge-dojo {
-      background: linear-gradient(135deg, #c89b3c, #785a28);
+      background: linear-gradient(135deg, #c8aa6e, #785a28);
       color: #03060a;
       font-weight: 900;
-      font-size: 12px;
+      font-size: 13px;
       padding: 4px 10px;
       border-radius: 4px;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
+      box-shadow: 0 0 10px rgba(200, 170, 110, 0.3);
     }
 
     .header-title {
-      font-size: 18px;
-      font-weight: 800;
+      font-size: 20px;
+      font-weight: 900;
       color: var(--gold-primary);
       letter-spacing: 0.5px;
     }
 
-    .header-stats {
+    .header-tagline {
       font-size: 13px;
       color: var(--text-sub);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid var(--border-color);
     }
 
-    /* メインコンテナ */
-    .wiki-container {
+    /* 全体レイアウト：左右分割 */
+    .app-container {
       display: flex;
       flex: 1;
       overflow: hidden;
     }
 
-    /* 左サイドバー（用語リスト） */
-    .wiki-sidebar {
-      width: 360px;
-      background: var(--bg-sidebar);
-      border-right: 1px solid var(--border-color);
+    /* 左エリア：ガイドエリア */
+    .guide-area {
+      flex: 1;
       display: flex;
       flex-direction: column;
-      flex-shrink: 0;
+      overflow-y: auto;
+      background: var(--bg-main);
+      padding: 24px 32px;
     }
 
-    .sidebar-header {
-      padding: 16px;
-      border-bottom: 1px solid var(--border-color);
+    .guide-area::-webkit-scrollbar {
+      width: 8px;
+    }
+    .guide-area::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 4px;
+    }
+
+    /* レーン選択バー */
+    .lane-nav-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gold-accent);
+      letter-spacing: 1px;
+      margin-bottom: 10px;
       display: flex;
-      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .lane-nav {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .lane-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-sub);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .lane-btn:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--gold-accent);
+      color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    .lane-btn.active {
+      background: linear-gradient(135deg, rgba(200, 170, 110, 0.2), rgba(10, 200, 185, 0.1));
+      border-color: var(--gold-accent);
+      color: var(--gold-bright);
+      box-shadow: 0 0 16px var(--gold-glow);
+    }
+
+    .lane-btn.active-adc {
+      background: linear-gradient(135deg, rgba(255, 70, 85, 0.25), rgba(200, 170, 110, 0.15));
+      border-color: var(--pink-accent);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(255, 70, 85, 0.35);
+    }
+
+    .lane-btn.active-timeline {
+      background: linear-gradient(135deg, rgba(10, 200, 185, 0.25), rgba(200, 170, 110, 0.15));
+      border-color: var(--cyan-accent);
+      color: var(--cyan-accent);
+      box-shadow: 0 0 20px var(--cyan-glow);
+    }
+
+    .lane-badge {
+      font-size: 10px;
+      background: var(--pink-accent);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 10px;
+      font-weight: 900;
+      text-transform: uppercase;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.05); }
+    }
+
+    /* ガイドコンテンツエリア */
+    .guide-content {
+      animation: fadeIn 0.3s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .guide-header-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .guide-header-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: var(--gold-accent);
+    }
+
+    .guide-header-card.adc-mode::before {
+      background: var(--pink-accent);
+    }
+
+    .guide-header-card.timeline-mode::before {
+      background: var(--cyan-accent);
+    }
+
+    .guide-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
       gap: 12px;
     }
 
-    .search-wrap {
+    .guide-subtitle {
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.6;
+    }
+
+    /* 3行要点カードグリッド */
+    .points-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .point-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .point-card:hover {
+      border-color: var(--border-bright);
+      background: var(--bg-card-hover);
+    }
+
+    .point-num {
+      background: rgba(200, 170, 110, 0.15);
+      color: var(--gold-accent);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .point-text {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-main);
+    }
+
+    /* インタラクティブ用語リンクスタイル */
+    .wiki-link {
+      color: var(--cyan-accent);
+      background: rgba(10, 200, 185, 0.1);
+      padding: 2px 8px;
+      border-radius: 4px;
+      border-bottom: 2px solid var(--cyan-accent);
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      display: inline-block;
+      margin: 0 2px;
+    }
+
+    .wiki-link:hover {
+      background: var(--cyan-accent);
+      color: #03060a;
+      box-shadow: 0 0 10px var(--cyan-glow);
+      transform: translateY(-1px);
+    }
+
+    .wiki-link::after {
+      content: " 📖";
+      font-size: 11px;
+      opacity: 0.8;
+    }
+
+    /* ジンクス特化セクション */
+    .champ-section {
+      background: linear-gradient(135deg, rgba(13, 19, 34, 0.95), rgba(20, 29, 51, 0.95)),
+                  url('https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Jinx_0.jpg') center/cover no-repeat;
+      border: 1px solid var(--pink-accent);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       position: relative;
+    }
+
+    .champ-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding-bottom: 16px;
+    }
+
+    .champ-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      border: 2px solid var(--pink-accent);
+      box-shadow: 0 0 16px rgba(255, 70, 85, 0.5);
+    }
+
+    .champ-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .champ-role-tag {
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--pink-accent);
+      text-transform: uppercase;
+    }
+
+    .champ-name {
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .champ-desc {
+      font-size: 14px;
+      color: var(--text-sub);
+    }
+
+    /* ジンクスのスキル一覧 */
+    .spells-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .spell-card {
+      background: rgba(6, 9, 19, 0.85);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+
+    .spell-card:hover {
+      border-color: var(--pink-accent);
+      transform: translateY(-2px);
+    }
+
+    .spell-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .spell-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 6px;
+      border: 1px solid var(--border-bright);
+    }
+
+    .spell-key {
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 12px;
+      background: var(--pink-accent);
+      color: #fff;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    .spell-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .spell-text {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+
+    /* タイムライン（1試合の流れ）スタイル */
+    .timeline-wrap {
+      position: relative;
+      padding-left: 28px;
+      margin-top: 20px;
+    }
+
+    .timeline-wrap::before {
+      content: "";
+      position: absolute;
+      left: 10px;
+      top: 10px;
+      bottom: 20px;
+      width: 4px;
+      background: linear-gradient(180deg, var(--cyan-accent) 0%, var(--gold-accent) 50%, var(--pink-accent) 100%);
+      border-radius: 2px;
+    }
+
+    .timeline-step {
+      position: relative;
+      margin-bottom: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 20px;
+      transition: all 0.2s ease;
+    }
+
+    .timeline-step:hover {
+      border-color: var(--border-bright);
+      transform: translateX(4px);
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -33px;
+      top: 20px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-main);
+      border: 3px solid var(--cyan-accent);
+      box-shadow: 0 0 10px var(--cyan-glow);
+    }
+
+    .step-time-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-weight: 900;
+      font-size: 12px;
+      color: var(--cyan-accent);
+      background: rgba(10, 200, 185, 0.12);
+      padding: 4px 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(10, 200, 185, 0.3);
+      margin-bottom: 8px;
+    }
+
+    .step-header {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--gold-primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-goal {
+      font-size: 14px;
+      color: var(--gold-bright);
+      background: rgba(200, 170, 110, 0.08);
+      border-left: 3px solid var(--gold-accent);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 12px;
+    }
+
+    .step-action-list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      margin-bottom: 12px;
+    }
+
+    .step-action-list li {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 6px;
+    }
+
+    .step-action-list li::before {
+      content: "➔";
+      position: absolute;
+      left: 0;
+      color: var(--cyan-accent);
+      font-size: 12px;
+    }
+
+    .step-jinx-tip {
+      background: rgba(255, 70, 85, 0.08);
+      border: 1px solid rgba(255, 70, 85, 0.25);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #ffa1a8;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      line-height: 1.6;
+    }
+
+    .jinx-tip-tag {
+      background: var(--pink-accent);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 6px;
+      border-radius: 4px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* 右エリア：リアルタイムWikiパネル（完全に重なりを防ぐFlex制御） */
+    .wiki-sidebar {
+      width: 420px;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .wiki-header {
+      padding: 16px;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(13, 19, 34, 0.8);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .wiki-panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--gold-accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
     }
 
     .search-input {
@@ -122,9 +601,9 @@
       background: var(--bg-main);
       border: 1px solid var(--border-color);
       border-radius: 8px;
-      padding: 10px 14px 10px 38px;
+      padding: 10px 14px;
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       outline: none;
       transition: all 0.2s ease;
     }
@@ -134,16 +613,6 @@
       box-shadow: 0 0 12px var(--gold-glow);
     }
 
-    .search-icon {
-      position: absolute;
-      left: 12px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 15px;
-    }
-
-    /* カテゴリフィルターボタン */
     .filter-tags {
       display: flex;
       gap: 6px;
@@ -155,7 +624,7 @@
       background: transparent;
       border: 1px solid var(--border-color);
       color: var(--text-sub);
-      font-size: 12px;
+      font-size: 11px;
       padding: 4px 10px;
       border-radius: 20px;
       cursor: pointer;
@@ -163,271 +632,154 @@
       transition: all 0.15s ease;
     }
 
-    .filter-btn:hover {
-      border-color: var(--gold-accent);
-      color: var(--gold-primary);
-    }
-
     .filter-btn.active {
       background: var(--gold-accent);
-      color: #050811;
-      font-weight: 700;
+      color: #03060a;
+      font-weight: 800;
       border-color: var(--gold-accent);
     }
 
-    /* 用語スクロールリスト */
-    .term-list {
-      flex: 1;
+    /* 選択中の詳細カード (アクティブWiki表示) */
+    .active-wiki-display {
+      padding: 18px 20px;
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-color);
+      max-height: 45vh;
       overflow-y: auto;
-      padding: 12px 10px;
+      flex-shrink: 0;
     }
 
-    .term-list::-webkit-scrollbar {
+    .active-wiki-display::-webkit-scrollbar {
       width: 6px;
     }
+    .active-wiki-display::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+    }
 
-    .term-list::-webkit-scrollbar-thumb {
+    .wiki-detail-card {
+      animation: highlightFade 0.4s ease-out;
+    }
+
+    @keyframes highlightFade {
+      0% { background: rgba(10, 200, 185, 0.15); transform: scale(0.98); }
+      100% { background: transparent; transform: scale(1); }
+    }
+
+    .detail-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .detail-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .badge-basic { background: rgba(200, 170, 110, 0.15); color: var(--gold-accent); border: 1px solid rgba(200, 170, 110, 0.3); }
+    .badge-tactics { background: rgba(10, 200, 185, 0.15); color: var(--cyan-accent); border: 1px solid rgba(10, 200, 185, 0.3); }
+    .badge-combat { background: rgba(232, 64, 87, 0.15); color: var(--red-accent); border: 1px solid rgba(232, 64, 87, 0.3); }
+
+    .detail-en-name {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .detail-term-name {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-primary);
+      margin-bottom: 10px;
+    }
+
+    .detail-summary-box {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text-main);
+      background: rgba(200, 170, 110, 0.08);
+      border-left: 3px solid var(--gold-accent);
+      padding: 10px 14px;
+      border-radius: 0 6px 6px 0;
+      margin-bottom: 14px;
+    }
+
+    .detail-desc {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+    }
+
+    .detail-example {
+      background: var(--bg-main);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--gold-bright);
+      margin-bottom: 10px;
+    }
+
+    /* 用語リスト一覧（絶対にはみ出さない min-height: 0） */
+    .term-list-section {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .term-list-section::-webkit-scrollbar {
+      width: 6px;
+    }
+    .term-list-section::-webkit-scrollbar-thumb {
       background: var(--border-color);
       border-radius: 3px;
     }
 
     .term-item {
-      padding: 12px 14px;
-      margin-bottom: 6px;
-      border-radius: 8px;
+      padding: 10px 12px;
+      border-radius: 6px;
       border: 1px solid transparent;
       cursor: pointer;
-      transition: all 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .term-item:hover {
-      background: var(--bg-card);
-      border-color: rgba(200, 170, 110, 0.3);
-      transform: translateX(3px);
-    }
-
-    .term-item.active {
-      background: linear-gradient(90deg, rgba(200, 170, 110, 0.15), rgba(200, 170, 110, 0.05));
-      border-color: var(--border-accent);
-      box-shadow: 0 0 16px var(--gold-glow);
-    }
-
-    .term-item-top {
+      margin-bottom: 4px;
+      transition: all 0.15s ease;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
-    .term-item-name {
-      font-weight: 700;
-      font-size: 14px;
-      color: var(--text-main);
-    }
-
-    .term-item.active .term-item-name {
-      color: var(--gold-accent);
-    }
-
-    .term-badge {
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 4px;
-      font-weight: 600;
-      text-transform: uppercase;
-    }
-
-    .badge-tactics { background: rgba(10, 200, 185, 0.12); color: var(--cyan-accent); border: 1px solid rgba(10, 200, 185, 0.25); }
-    .badge-basic { background: rgba(200, 170, 110, 0.12); color: var(--gold-accent); border: 1px solid rgba(200, 170, 110, 0.25); }
-    .badge-combat { background: rgba(232, 64, 87, 0.12); color: var(--red-accent); border: 1px solid rgba(232, 64, 87, 0.25); }
-    .badge-map { background: rgba(168, 85, 247, 0.12); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.25); }
-
-    .term-item-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    /* 右メインコンテンツ（詳細画面） */
-    .wiki-main {
-      flex: 1;
-      padding: 36px 48px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .wiki-main::-webkit-scrollbar {
-      width: 8px;
-    }
-
-    .wiki-main::-webkit-scrollbar-thumb {
-      background: var(--border-color);
-      border-radius: 4px;
-    }
-
-    /* 詳細ビューのカード */
-    .detail-container {
-      max-width: 860px;
-      animation: fadeIn 0.25s ease-out;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .detail-header {
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 20px;
-      margin-bottom: 24px;
-    }
-
-    .detail-tags {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .detail-en {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      color: var(--cyan-accent);
-      background: rgba(10, 200, 185, 0.1);
-      padding: 2px 10px;
-      border-radius: 4px;
-      border: 1px solid rgba(10, 200, 185, 0.2);
-    }
-
-    .detail-title {
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--gold-primary);
-      margin-bottom: 10px;
-      letter-spacing: -0.5px;
-    }
-
-    .detail-summary {
-      font-size: 17px;
-      color: var(--text-main);
-      line-height: 1.6;
-      background: rgba(200, 170, 110, 0.05);
-      border-left: 4px solid var(--gold-accent);
-      padding: 14px 18px;
-      border-radius: 0 8px 8px 0;
-      margin-top: 14px;
-    }
-
-    /* 各セクション */
-    .section-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--gold-primary);
-      margin: 28px 0 12px 0;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .section-title::before {
-      content: "";
-      display: inline-block;
-      width: 4px;
-      height: 18px;
-      background: var(--cyan-accent);
-      border-radius: 2px;
-    }
-
-    .detail-body {
-      font-size: 15px;
-      line-height: 1.8;
-      color: #cbd5e1;
-      margin-bottom: 16px;
-    }
-
-    /* 例文・具体例ボックス */
-    .example-box {
+    .term-item:hover {
       background: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 18px 20px;
-      margin: 16px 0;
+      border-color: var(--border-color);
     }
 
-    .example-title {
+    .term-item.active {
+      background: var(--bg-card-hover);
+      border-color: var(--gold-accent);
+      box-shadow: 0 0 10px rgba(200, 170, 110, 0.2);
+    }
+
+    .term-item-title {
       font-size: 13px;
       font-weight: 700;
-      color: var(--gold-accent);
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    .example-text {
-      font-size: 14px;
-      color: var(--text-sub);
-      line-height: 1.6;
-    }
-
-    /* 注意・警告ボックス */
-    .warning-box {
-      background: rgba(232, 64, 87, 0.08);
-      border: 1px solid rgba(232, 64, 87, 0.25);
-      border-radius: 10px;
-      padding: 16px 20px;
-      margin: 20px 0;
-      color: #fca5a5;
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .warning-box strong {
-      color: #f87171;
-    }
-
-    /* 関連用語チップ */
-    .related-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .related-chip {
-      background: var(--bg-card);
-      border: 1px solid var(--border-color);
       color: var(--text-main);
-      font-size: 13px;
-      padding: 6px 14px;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
     }
 
-    .related-chip:hover {
-      border-color: var(--cyan-accent);
-      color: var(--cyan-accent);
-      transform: translateY(-2px);
+    .term-item.active .term-item-title {
+      color: var(--gold-bright);
     }
 
-    /* レスポンシブ対応 */
-    @media (max-width: 860px) {
-      .wiki-container {
+    @media (max-width: 960px) {
+      .app-container {
         flex-direction: column;
       }
       .wiki-sidebar {
         width: 100%;
-        height: 45vh;
-        border-right: none;
-        border-bottom: 1px solid var(--border-color);
-      }
-      .wiki-main {
-        padding: 20px;
+        height: 50vh;
       }
     }
   </style>
@@ -438,368 +790,660 @@
   <header>
     <div class="header-left">
       <span class="badge-dojo">LOL DOJO</span>
-      <h1 class="header-title">LoL道場 用語Wiki ＆ ナレッジベース</h1>
+      <h1 class="header-title">LoL道場 初心者レーンガイド ＆ 用語Wiki</h1>
     </div>
-    <div class="header-stats" id="term-count">全 30 用語</div>
+    <div class="header-tagline">💡 文章中の用語を押すと、右側に解説がでるよ！</div>
   </header>
 
-  <!-- メイン画面 -->
-  <div class="wiki-container">
-    
-    <!-- 左サイドバー（用語検索 ＆ 一覧） -->
+  <!-- 全体メインコンテナ -->
+  <div class="app-container">
+
+    <!-- 左側：レーン選択 ＆ ガイドエリア -->
+    <main class="guide-area">
+
+      <!-- レーン選択タブナビ -->
+      <div class="lane-nav-title">🎮 役割（レーン）や試合の流れを選んでみよう</div>
+      <div class="lane-nav">
+        <button class="lane-btn active-adc active" onclick="selectLane('adc', this)">
+          👑 ADC（BOT） <span class="lane-badge">ジンクスおすすめ!</span>
+        </button>
+        <button class="lane-btn" onclick="selectLane('timeline', this)">
+          ⏱️ 1試合の流れ（タイムライン）
+        </button>
+        <button class="lane-btn" onclick="selectLane('top', this)">🛡️ TOP（トップ）</button>
+        <button class="lane-btn" onclick="selectLane('jungle', this)">🌲 JGL（ジャングル）</button>
+        <button class="lane-btn" onclick="selectLane('mid', this)">⚡ MID（ミッド）</button>
+        <button class="lane-btn" onclick="selectLane('sup', this)">🤝 SUP（サポート）</button>
+        <button class="lane-btn" onclick="selectLane('basics', this)">🔰 LoLの超基本マインド</button>
+      </div>
+
+      <!-- 動的ガイド表示エリア -->
+      <div class="guide-content" id="guideContent">
+        <!-- JSで初期レンダリング（デフォルト: ADCジンクス） -->
+      </div>
+
+    </main>
+
+    <!-- 右側：リアルタイムWikiサイドバー -->
     <aside class="wiki-sidebar">
-      <div class="sidebar-header">
-        <div class="search-wrap">
-          <span class="search-icon">🔍</span>
-          <input type="text" id="searchInput" class="search-input" placeholder="用語を検索 (CS, ガンク, ローム...)" oninput="filterTerms()">
+
+      <div class="wiki-header">
+        <div class="wiki-panel-title">
+          <span>📖 用語リアルタイム解説</span>
+          <span style="font-size: 11px; font-weight: normal; color: var(--text-muted);" id="wiki-count-label">全 13 用語</span>
         </div>
+        <input type="text" id="searchInput" class="search-input" placeholder="用語を検索 (CS, ガンク, ピール...)" oninput="filterWiki()">
         <div class="filter-tags">
           <button class="filter-btn active" onclick="setCategory('all', this)">すべて</button>
           <button class="filter-btn" onclick="setCategory('basic', this)">超基本</button>
           <button class="filter-btn" onclick="setCategory('tactics', this)">戦術・動き</button>
           <button class="filter-btn" onclick="setCategory('combat', this)">戦闘・スキル</button>
-          <button class="filter-btn" onclick="setCategory('map', this)">マップ・施設</button>
         </div>
       </div>
 
-      <div class="term-list" id="termList">
-        <!-- JSで動的生成 -->
+      <!-- 現在選択中の詳細表示 -->
+      <div class="active-wiki-display" id="activeWikiDisplay">
+        <!-- JSで動的表示 -->
       </div>
-    </aside>
 
-    <!-- 右側：用語の詳細解説ビュー -->
-    <main class="wiki-main" id="wikiMain">
-      <div class="detail-container" id="detailView">
-        <!-- JSで動的描画 -->
+      <!-- 用語スクロール一覧 -->
+      <div class="term-list-section" id="termListSection">
+        <!-- JSで一覧を生成 -->
       </div>
-    </main>
+
+    </aside>
 
   </div>
 
   <script>
-    // 用語データベース
-    const wikiData = [
+    // ----------------------------------------------------
+    // 1. 用語データベース (Wiki Data)
+    // ----------------------------------------------------
+    const wikiTerms = [
+      {
+        id: "adc",
+        name: "ADC（エーディーシー）",
+        en: "Attack Damage Carry",
+        category: "basic",
+        badgeClass: "badge-basic",
+        categoryName: "超基本",
+        summary: "遠距離からの物理通常攻撃で、チーム最高の継続ダメージを出す花形アタッカー！",
+        details: "Bot（ボット）レーンで味方の<span class='wiki-link' onclick='openTerm(\"sup\")'>サポート</span>と一緒に戦います。序盤は体力が低くて弱いですが、<span class='wiki-link' onclick='openTerm(\"cs\")'>CS</span>を稼いでアイテムが揃うと最強の火力を出せます！",
+        example: "「集団戦では、ADCが最後まで生き残って撃ち続けるのが勝利の鍵！」",
+        warning: "防御力が非常に低いため、敵に近づかれると一瞬で倒されます。常に味方の後ろから攻撃しましょう。"
+      },
       {
         id: "cs",
-        name: "CS（シーエス）",
-        en: "Creep Score / Last Hit",
+        name: "CS（シーエス）/ ラストヒット",
+        en: "Creep Score",
         category: "basic",
-        badge: "badge-basic",
+        badgeClass: "badge-basic",
         categoryName: "超基本",
-        summary: "敵ミニオンにとどめ（ラストヒット）を刺した回数のこと。LoLでお金を稼ぐための最重要テクニック！",
-        details: "敵ミニオンは味方ミニオンに攻撃されてHPが徐々に減っていきます。このとき「最後の一撃」を与えて倒したプレイヤーだけにお金（ゴールド）が入ります。<br>LoLでは敵チャンピオンを倒すこと以上に、安定してCSを取れるかどうかが勝敗を分けます。",
-        example: "「序盤は無理に殴り合わず、まずはCSをしっかり集めよう」",
-        warning: "通常攻撃を適当に連打していると、味方ミニオンの攻撃でラストヒットを逃しやすくなります。敵ミニオンのHPバーが赤くミリ残りになった瞬間に右クリックするのがコツです！",
-        related: ["ミニオン", "ラストヒット", "ウェーブ", "リコール"]
+        summary: "敵ミニオンにとどめ（ラストヒット）を刺してお金を稼ぐ技！",
+        details: "ミニオンのHPが最後のミリ残りになった瞬間に通常攻撃を当てて倒します。最後の一撃を与えたプレイヤーだけにお金が入ります。敵を倒すよりも安全で確実なお金稼ぎです。",
+        example: "「序盤は敵と無理に戦わず、まずはCSに集中しよう！」",
+        warning: "適当に攻撃を連打していると味方ミニオンに横取りされます。ミリ残りになるまで待つのがコツ！"
+      },
+      {
+        id: "leash",
+        name: "リーシュ（Leash / 森の手伝い）",
+        en: "Leash",
+        category: "tactics",
+        badgeClass: "badge-tactics",
+        categoryName: "戦術・動き",
+        summary: "試合開始直後（1:30）、味方ジャングラーが最初の森モンスターを狩るのを少し手伝うこと！",
+        details: "Botレーンの2人がモンスターを通常攻撃やスキルで3〜4回殴ってHPを減らしてあげます。これによりジャングラーが素早く森を周回できるようになります。",
+        example: "「1:30にジャングルを手伝ってからレーンに向かおう！」",
+        warning: "手伝いすぎると自分のレーンのミニオンを逃してしまいます。1:38秒頃には離れましょう！"
+      },
+      {
+        id: "sup",
+        name: "サポート（SUP）",
+        en: "Support",
+        category: "basic",
+        badgeClass: "badge-basic",
+        categoryName: "超基本",
+        summary: "ADCを隣で守り、視界を取り、チームを影から支える守護神！",
+        details: "CSをADCに譲り、自分は専用のサポートアイテムでお金を稼ぎます。回復やシールドでADCを守ったり、敵を動けなくするスキル（<span class='wiki-link' onclick='openTerm(\"cc\")'>CC</span>）でチャンスを作ります。",
+        example: "「サポートのノーチラスが捕まえてくれたからキル取れたよ！」",
+        warning: "ADCを一人きりにして遠くへ行きすぎないように注意しましょう。"
+      },
+      {
+        id: "kiting",
+        name: "カイト / 引き撃ち（Kiting）",
+        en: "Kiting",
+        category: "combat",
+        badgeClass: "badge-combat",
+        categoryName: "戦闘・スキル",
+        summary: "「攻撃 ➔ 移動 ➔ 攻撃 ➔ 移動」を繰り返して、敵と距離を保ちながら撃つテクニック！",
+        details: "特にADC必須の基本操作。右クリックで敵を撃った後、攻撃のスキマ時間に後ろへ移動して間合いを取り直します。これにより、近接敵に捕まらずに一方的にダメージを与えられます。",
+        example: "「ジンクスでカイトしながら追いかけてくる敵を倒した！」",
+        warning: "立ち止まって棒立ちで撃っていると、敵のスキルを全部受けて即死してしまいます。"
       },
       {
         id: "gank",
         name: "ガンク（Gank）",
         en: "Gank",
         category: "tactics",
-        badge: "badge-tactics",
+        badgeClass: "badge-tactics",
         categoryName: "戦術・動き",
-        summary: "ジャングラー（森役）や他レーンの味方が突然レーンに現れ、人数有利を作って奇襲すること。",
-        details: "例えばTOPレーンで1対1をしているところに、味方ジャングルが草むらから飛び出して「2対1」の状況を作って敵を倒す動きをガンクと呼びます。<br>逆に敵のジャングルが奇襲してくることもあるため、茂みに「ワード」を置いて視界を取っておくことが最大の対策になります。",
-        example: "「今敵が前に出てるから、ガンクいけるよ！」/「敵JGが見えないからガンク警戒して引こう」",
-        warning: "ガンクされると人数差で一瞬で倒されます。川沿いにワードを置いていないときは、敵タワー側に深入りしすぎないようにしましょう。",
-        related: ["ジャングル", "ワード", "ローム", "ブッシュ"]
+        summary: "ジャングラー（森役）が草むらから突然現れて、人数有利で奇襲すること！",
+        details: "2対2のBotレーンに味方ジャングルが来て「3対2」を作るなど、人数で押し潰す動きです。逆に敵のガンクを受けると非常に危険です。",
+        example: "「敵が前に出すぎてるから、ガンクして倒そう！」",
+        warning: "茂み（ブッシュ）に<span class='wiki-link' onclick='openTerm(\"ward\")'>ワード</span>を置いて視界を取っておかないと、敵のガンクで即死します。"
       },
       {
-        id: "roam",
-        name: "ローム（Roam）",
-        en: "Roam",
-        category: "tactics",
-        badge: "badge-tactics",
-        categoryName: "戦術・動き",
-        summary: "自分のレーンのミニオンを処理した後、他のレーンやジャングルへ助け・奇襲に行くこと。",
-        details: "特に中央のMIDレーンやサポートがよく行う動きです。自分のレーンのミニオンを敵タワーに押し込んだ「隙間時間」を使ってBOTやTOPに加勢に行きます。",
-        example: "「MIDのミニオン押し切ったからBOTにロームするね」",
-        warning: "自分のレーンに敵ミニオンがたくさん残っている状態でロームすると、自分のタワーを削られたり大量の経験値とCSを失うリスクがあります。",
-        related: ["ガンク", "MID", "プッシュ", "ウェーブ"]
-      },
-      {
-        id: "recall",
-        name: "リコール（Recall / B）",
-        en: "Recall",
-        category: "basic",
-        badge: "badge-basic",
-        categoryName: "超基本",
-        summary: "Bキーを約8秒間詠唱して、本拠地（ファウンテン）へワープして帰還すること。",
-        details: "本拠地に帰るとHPとマナが一瞬で全回復し、貯まったゴールドでアイテムを購入できます。ダメージを受けたり動いたりすると詠唱が中断されます。",
-        example: "「お金が1300G貯まったから一旦リコールしてアイテム買ってくる！」",
-        warning: "敵から見える場所やタワーの目の前でリコールすると、詠唱中に攻撃されて止められてしまいます。必ず安全な自陣タワーの下や茂みの中でBキーを押しましょう。",
-        related: ["ショップ", "ファウンテン", "ゴールド"]
-      },
-      {
-        id: "tower-dive",
-        name: "タワーダイブ（Tower Dive）",
-        en: "Tower Dive",
-        category: "tactics",
-        badge: "badge-tactics",
-        categoryName: "戦術・動き",
-        summary: "敵のタワーの攻撃範囲内に突入して、タワー下にいる体力の減った敵にとどめを刺す危険な強襲攻撃。",
-        details: "通常、敵タワー下で敵チャンピオンを攻撃すると、タワーのターゲットが自分に移り強烈なビームを撃たれます。そのため、味方複数人で素早くキルを取って交代でタワーの攻撃を受け持つ高度な戦術です。",
-        example: "「敵のHP残り1ミリ！ミニオン入ったからダイブして倒そう！」",
-        warning: "初心者が単独でタワーダイブすると、タワーのビーム2〜3発で返り討ちに遭って即死します。慣れるまではタワー下の敵には無理に突っ込まないのが安全です！",
-        related: ["タワー", "アグロ", "キル"]
+        id: "peel",
+        name: "ピール（Peel / 剥がし）",
+        en: "Peel",
+        category: "combat",
+        badgeClass: "badge-combat",
+        categoryName: "戦闘・スキル",
+        summary: "味方ADCに飛びついてきた敵を引き剥がして守る行為！",
+        details: "敵のアサシンやファイターが自陣のADCに突っ込んできたとき、スタンやスロウで邪魔をしてADCを逃がす、または守る動きです。",
+        example: "「敵のゼドが飛んできた！SUPしっかりピールして！」",
+        warning: "味方全員で敵の後衛に突撃すると、自陣のADCが無防備になって倒されてしまいます。"
       },
       {
         id: "cc",
-        name: "CC（クラウドコントロール / 妨害効果）",
+        name: "CC（クラウドコントロール / 妨害）",
         en: "Crowd Control",
         category: "combat",
-        badge: "badge-combat",
+        badgeClass: "badge-combat",
         categoryName: "戦闘・スキル",
-        summary: "スタン（気絶）、スロウ（減速）、ノックアップ（打ち上げ）など、敵の自由な行動を邪魔するスキルの総称。",
-        details: "敵を行動不能にする「ハードCC（スタン、ノックアップ、サプレッション）」と、移動速度や攻撃を弱める「ソフトCC（スロウ、サイレンス）」があります。CCを当てた敵を味方全員で一斉に攻撃するのがLoLの基本コンボです。",
-        example: "「ノーチラスのQでCCチェインかけて一瞬で溶かそう」",
-        warning: "自分がCCを受けるとスキルもフラッシュも使えなくなって倒されやすくなります。敵のCCスキルが見えたらしっかり避けましょう。",
-        related: ["スタン", "スロウ", "サプレッション", "ピール"]
-      },
-      {
-        id: "leash",
-        name: "リーシュ（Leash）",
-        en: "Leash",
-        category: "tactics",
-        badge: "badge-tactics",
-        categoryName: "戦術・動き",
-        summary: "試合開始直後（1:30）、味方ジャングラーが最初の森モンスターを狩るのを少し手伝ってあげること。",
-        details: "BOTレーンの2人やTOPレーナーが、最初のモンスター（赤バフ・青バフなど）をスキルや通常攻撃で3〜4回殴ってHPを削ってあげます。これによりジャングラーがHPを高く保ったまま素早く周回できます。",
-        example: "「赤バフからスタートするからリーシュよろしく！」",
-        warning: "手伝いすぎて自分のレーンの最初のミニオンが死ぬとCSと経験値を落としてしまいます。1:38秒頃になったら手伝いを切り上げてレーンに向かいましょう！",
-        related: ["ジャングル", "バフ", "BOT"]
+        summary: "スタン（気絶）、スロウ（減速）、束縛など、敵の動きを止めるスキルの総称。",
+        details: "CCで動けなくなった敵を味方全員で攻撃するのが基本コンボです。ジンクスのE（トラップ）も敵をその場に束縛するCCスキルです。",
+        example: "「味方のCCに合わせてジンクスのEを置くと確実にハメられる！」",
+        warning: "CCを受けるとフラッシュも使えなくなるので、敵の主要なCCスキルは避けましょう。"
       },
       {
         id: "ward",
         name: "ワード（Ward / 視界）",
-        en: "Stealth Ward / Vision",
+        en: "Stealth Ward",
         category: "basic",
-        badge: "badge-basic",
+        badgeClass: "badge-basic",
         categoryName: "超基本",
-        summary: "茂み（ブッシュ）などに設置して、周囲の真っ暗なマップの視界を明るく照らす重要アイテム（4キー）。",
-        details: "LoLでは視界のない暗闇（戦場の霧）に敵が潜んでいます。川沿いの茂みにワードを置くことで、近づいてくる敵ジャングラーを事前に察知して逃げることができます。",
-        example: "「川のブッシュにワード刺したからこれでガンク来ても見えるよ」",
-        warning: "トリンケット（4キー）は溜まり次第どんどん置きましょう。インベントリに2個余らせておくのは非常にもったいないです！",
-        related: ["トリンケット", "コントロールワード", "ブッシュ"]
+        summary: "草むらに置いて、暗いマップを明るく照らす安全確保用アイテム（4キー）！",
+        details: "LoLのマップは視界がない場所が真っ暗です。川の茂みにワードを置くことで、近づいてくる敵の<span class='wiki-link' onclick='openTerm(\"gank\")'>ガンク</span>を事前に察知できます。",
+        example: "「Botの川のブッシュにワード置いて視界確保しよう」",
+        warning: "トリンケット（4キー）を2個溜めっぱなしにせず、どんどん置きましょう！"
       },
       {
-        id: "peel",
-        name: "ピール（Peel）",
-        en: "Peel",
-        category: "combat",
-        badge: "badge-combat",
-        categoryName: "戦闘・スキル",
-        summary: "味方の主力（ADCやメイジなど耐久の低い味方）に飛びついてきた敵を、スキルや妨害で引き剥がして守る行為。",
-        details: "タンクやサポートの重要な仕事です。敵のアサシンが自陣のADCを瞬殺しようと突っ込んできたときに、スタンやノックバックを当てて味方を救出します。",
-        example: "「敵のゼドが飛んでくるから、ADCをしっかりピールして！」",
-        warning: "全員で敵の後衛に突っ込んでしまうと、自陣の火力を出す味方が守られずに先に倒されて集団戦に負けてしまいます。",
-        related: ["ADC", "サポート", "CC", "集団戦"]
+        id: "teamfight",
+        name: "集団戦（Teamfight）",
+        en: "Team Fight",
+        category: "tactics",
+        badgeClass: "badge-tactics",
+        categoryName: "戦術・動き",
+        summary: "両チームの5人が一堂に会して衝突する大規模なバトル！",
+        details: "ドラゴンやバロンなどの目標前、またはタワー破壊時に起こります。ADCは一番後ろから死なないようにダメージを出し続けるのが仕事です。",
+        example: "「ドラゴンが湧くから、みんなで集まって集団戦に備えよう！」",
+        warning: "ADCが一番前に出ると一瞬で溶けて集団戦に負けます。"
       },
       {
-        id: "kda",
-        name: "KDA（ケーディーエー）",
-        en: "Kill / Death / Assist",
+        id: "recall",
+        name: "リコール（B帰還）",
+        en: "Recall",
         category: "basic",
-        badge: "badge-basic",
+        badgeClass: "badge-basic",
         categoryName: "超基本",
-        summary: "キル（Kill）、デス（Death）、アシスト（Assist）の戦績のこと。",
-        details: "スコア画面で「5 / 1 / 8」と表示されている場合、5キル、1回死亡、8回味方のキルを手助けしたという意味になります。LoLではデスを極力減らすことが最重要視されます。",
-        example: "「今日はデスが少なくてKDAがめっちゃ綺麗！」",
-        warning: "キルをたくさん取っていても、それ以上にデスが多い（例: 8/10/0）と敵に大量のゴールドを与えてしまっていることになります。",
-        related: ["キル", "デス", "アシスト", "スコア"]
+        summary: "Bキーで8秒詠唱し、本拠地に帰ってHP回復＆アイテム購入をすること。",
+        details: "ゴールドが溜まったら安全な場所でリコールして強力な装備を買いましょう。帰還中は無防備になるので注意！",
+        example: "「1300G溜まったからリコールして『B.F.ソード』買ってくる！」",
+        warning: "敵から見える場所でBキーを押すと攻撃されて中断されます。"
       },
       {
-        id: "flash",
-        name: "フラッシュ（Flash / 点滅）",
-        en: "Flash",
-        category: "combat",
-        badge: "badge-combat",
-        categoryName: "戦闘・スキル",
-        summary: "カーソルの方向へ一瞬でテレポートする最強のサモナースペル（DまたはFキー）。",
-        details: "ほぼすべてのチャンピオンが装備する必須スペル。壁を越えて敵から逃げたり、不意に距離を詰めて必殺技を叩き込むために使います。クールダウンは5分（300秒）と非常に長いです。",
-        example: "「敵のフラッシュ落ちた！（使わせたから5分間逃げスキルがない）」",
-        warning: "フラッシュを使った直後の5分間は非常に無防備になります。使った後はガンクを受けやすくなるので慎重に立ち回りましょう。",
-        related: ["サモナースペル", "クールダウン"]
+        id: "bush",
+        name: "ブッシュ（茂み）",
+        en: "Bush / Brush",
+        category: "basic",
+        badgeClass: "badge-basic",
+        categoryName: "超基本",
+        summary: "中に入ると外から姿が見えなくなる背の高い草むら。",
+        details: "ブッシュの中から攻撃すると一瞬姿が見えます。<span class='wiki-link' onclick='openTerm(\"ward\")'>ワード</span>をブッシュの中に刺すことで中の視界が得られます。",
+        example: "「あのブッシュに敵が潜んでるかもしれないから気を付けて！」",
+        warning: "視界がないブッシュに顔から突っ込むのは『フェイスチェック』と呼ばれ危険です。"
       },
       {
         id: "dragon",
-        name: "ドラゴン（Dragon / 竜）",
-        en: "Elemental Drake",
-        category: "map",
-        badge: "badge-map",
-        categoryName: "マップ・施設",
-        summary: "マップ右下の川に出現する大型モンスター。倒すとチーム全員に永続的な強化バフが付与される。",
-        details: "炎、水、風、土などの属性があり、4体目のドラゴンを倒したチームは超強力な「ドラゴンスウル（竜の魂）」を獲得して試合が圧倒的有利になります。終盤にはエルダードラゴンが出現します。",
-        example: "「あと30秒でドラゴン湧くから、BOTとMID集まって視界取ろう！」",
-        warning: "ドラゴン周りは最も集団戦が起きやすい激戦区です。HPが低い状態で無理に触ると敵に横取り（スティール）されて全滅する危険があります。",
-        related: ["バロン", "オブジェクト", "エルダードラゴン"]
-      },
-      {
-        id: "baron",
-        name: "バロン（Baron Nashor）",
-        en: "Baron Nashor",
-        category: "map",
-        badge: "badge-map",
-        categoryName: "マップ・施設",
-        summary: "試合開始20分以降、マップ左上に出現する最強の中立モンスター。倒すと味方ミニオンが超強化される！",
-        details: "バロンバフを得たチームの周囲にいるミニオンは巨大化し、タワーの攻撃にも耐えるようになります。この強化ミニオンと一緒に敵陣に攻め込んで一気に試合を終わらせるための決定打となります。",
-        example: "「集団戦勝って敵が3人死んでるから、今すぐバロン触ろう！」",
-        warning: "バロン自体の攻撃力が非常に高いため、チーム全員で協力して狩る必要があります。途中で敵が乱入してくると挟み撃ちにされるリスクがあります。",
-        related: ["ドラゴン", "インヒビター", "ミニオン強化"]
-      },
-      {
-        id: "inhibitor",
-        name: "インヒビター（Inhibitor / 阻害装置）",
-        en: "Inhibitor",
-        category: "map",
-        badge: "badge-map",
-        categoryName: "マップ・施設",
-        summary: "敵陣の本拠地手前にある3つのクリスタル施設。破壊すると強力な「スーパーミニオン」が出現する！",
-        details: "インヒビターを折ると、そのレーンから圧倒的に硬くて強いスーパーミニオンが味方として湧き続けます。敵はその処理に追われるため、他のレーンやバロンを自由に攻められるようになります（5分後に自動復活します）。",
-        example: "「MIDのインヒビ折ったから、敵がミニオン処理してる間にドラゴン取ろう」",
-        warning: "インヒビターを破壊する前に手前のインナータワーを折る必要があります。",
-        related: ["ネクサス", "スーパーミニオン", "タワー"]
-      },
-      {
-        id: "engage",
-        name: "エンゲージ / ディスエンゲージ",
-        en: "Engage / Disengage",
-        category: "combat",
-        badge: "badge-combat",
-        categoryName: "戦闘・スキル",
-        summary: "エンゲージ＝集団戦を仕掛けること。ディスエンゲージ＝不利な戦闘から安全に引くこと。",
-        details: "マルファイトのウルトやノーチラスのイカリなどで一気に敵を捕まえて戦闘を開始することを「エンゲージ」と呼びます。逆にジャンナのウルトなどで突っ込んできた敵を吹き飛ばして戦闘を拒否することを「ディスエンゲージ」と呼びます。",
-        example: "「敵が1人孤立してる！ウルトでエンゲージして！」",
-        warning: "味方が遠くにいるのに1人でエンゲージしてしまうと、味方の合流が間に合わず自分が先に倒されてしまいます。",
-        related: ["集団戦", "CC", "イニシエート"]
-      },
-      {
-        id: "ks",
-        name: "KS（キルスティール / Kill Steal）",
-        en: "Kill Steal",
-        category: "basic",
-        badge: "badge-basic",
-        categoryName: "超基本",
-        summary: "味方がほとんど削った敵にとどめの一撃だけを横取りしてキルを取ること。",
-        details: "サポートがADCのキルを横取りしてしまう時などによく使われます。ただし、敵を取り逃がすくらいなら誰でもいいから確実に倒す方がチーム全体としてはプラスです！",
-        example: "「ごめん今のKSになっちゃった！」「全然OK！逃げられるよりナイス！」",
-        warning: "初心者同士のプレイでは気にしすぎなくて大丈夫です。まずは確実に敵を倒すことを優先しましょう。",
-        related: ["KDA", "キル", "ゴールド"]
+        name: "ドラゴン（Dragon / ドラ）",
+        en: "Dragon / Drake",
+        category: "tactics",
+        badgeClass: "badge-tactics",
+        categoryName: "戦術・動き",
+        summary: "マップ下側の川に湧く超重要な大型モンスター！倒すとチーム全員が強化される！",
+        details: "Botレーンのすぐ近くに湧くため、ADCとSUPのレーン状態がドラゴンの獲得に直結します。4匹倒すと強力な『ドラゴンソウル』を獲得できます。",
+        example: "「Botレーン勝ってるからドラゴン狩ろう！」",
+        warning: "敵が集まっているときに単独でドラゴンに行かないようにしましょう。"
       }
     ];
 
-    let currentCategory = "all";
-    let selectedTermId = "cs";
+    // ----------------------------------------------------
+    // 2. レーン別＆タイムラインガイドコンテンツ
+    // ----------------------------------------------------
+    const laneGuides = {
+      adc: `
+        <div class="guide-header-card adc-mode">
+          <div class="guide-title">👑 ADC（ボットレーナー / 遠距離アタッカー）</div>
+          <div class="guide-subtitle">
+            味方の<span class="wiki-link" onclick="openTerm('sup')">サポート</span>とペアを組んでBotレーンへ！<br>
+            序盤はひたすら<span class="wiki-link" onclick="openTerm('cs')">CS（ラストヒット）</span>を取ってお金を稼ぎ、後半の<span class="wiki-link" onclick="openTerm('teamfight')">集団戦</span>でチーム最高の火力を出す超重要ポジション！
+          </div>
+        </div>
 
-    // 初期化
-    window.addEventListener("DOMContentLoaded", () => {
-      renderTermList();
-      showTermDetail(selectedTermId);
-      document.getElementById("term-count").innerText = `全 ${wikiData.length} 用語 収録`;
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">1</div>
+            <div class="point-text"><strong>とにかくCS最優先！</strong><br>敵ミニオンのラストヒットを取ってお金を貯めよう。</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">2</div>
+            <div class="point-text"><strong>味方の後ろから撃つ！</strong><br>耐久力は紙！絶対に一番前には出ず、サポートの後ろをキープ。</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">3</div>
+            <div class="point-text"><strong><span class="wiki-link" onclick="openTerm('kiting')">カイト（引き撃ち）</span>を意識！</strong><br>「撃つ ➔ 後ろへ移動 ➔ 撃つ」で敵に近づかせない！</div>
+          </div>
+        </div>
+
+        <!-- ジンクス専用おすすめガイド -->
+        <div class="champ-section">
+          <div class="champ-header">
+            <img src="https://ddragon.leagueoflegends.com/cdn/14.1.1/img/champion/Jinx.png" class="champ-icon" alt="Jinx">
+            <div class="champ-title-wrap">
+              <span class="champ-role-tag">初心者イチオシチャンピオン</span>
+              <div class="champ-name">ジンクス (Jinx) 🚀</div>
+              <div class="champ-desc">爽快感バツグン！敵を1人倒すとパッシブで超高速化＆連続キルを狙える最強の爆炎娘！</div>
+            </div>
+          </div>
+
+          <div style="font-weight: 800; font-size: 15px; color: var(--gold-primary); margin-bottom: 12px;">
+            ✨ ジンクスの必殺スキルセット
+          </div>
+
+          <div class="spells-grid">
+            <div class="spell-card">
+              <div class="spell-top">
+                <img src="https://ddragon.leagueoflegends.com/cdn/14.1.1/img/passive/Jinx_Passive.png" class="spell-img" alt="P">
+                <div>
+                  <span class="spell-key">P</span>
+                  <div class="spell-name">テンションMAX!</div>
+                </div>
+              </div>
+              <div class="spell-text">敵チャンピオンやタワーを倒すと移動速度＆攻撃速度が爆発的にアップ！大暴れタイム！</div>
+            </div>
+
+            <div class="spell-card">
+              <div class="spell-top">
+                <img src="https://ddragon.leagueoflegends.com/cdn/14.1.1/img/spell/JinxQ.png" class="spell-img" alt="Q">
+                <div>
+                  <span class="spell-key">Q</span>
+                  <div class="spell-name">スイッチ！</div>
+                </div>
+              </div>
+              <div class="spell-text">【ミニガン】高速連射でお金稼ぎ！<br>【ロケット】射程長＆範囲ダメージ（マナ消費）を切り替える！</div>
+            </div>
+
+            <div class="spell-card">
+              <div class="spell-top">
+                <img src="https://ddragon.leagueoflegends.com/cdn/14.1.1/img/spell/JinxW.png" class="spell-img" alt="W">
+                <div>
+                  <span class="spell-key">W</span>
+                  <div class="spell-name">シビレっ！</div>
+                </div>
+              </div>
+              <div class="spell-text">長距離ビームを発射！当たった敵の姿が見えるようになり、強力なスロウを与える。</div>
+            </div>
+
+            <div class="spell-card">
+              <div class="spell-top">
+                <img src="https://ddragon.leagueoflegends.com/cdn/14.1.1/img/spell/JinxE.png" class="spell-img" alt="E">
+                <div>
+                  <span class="spell-key">E</span>
+                  <div class="spell-name">パックンチョ！</div>
+                </div>
+              </div>
+              <div class="spell-text">地面に3つのトラップを仕掛ける。踏んだ敵をその場に拘束（<span class="wiki-link" onclick="openTerm('cc')">CC</span>）！自衛にも超使える！</div>
+            </div>
+
+            <div class="spell-card">
+              <div class="spell-top">
+                <img src="https://ddragon.leagueoflegends.com/cdn/14.1.1/img/spell/JinxR.png" class="spell-img" alt="R">
+                <div>
+                  <span class="spell-key">R</span>
+                  <div class="spell-name">超巨大死のロケット！</div>
+                </div>
+              </div>
+              <div class="spell-text">マップの端まで届く超巨大ロケット！敵の減っているHPが多いほど超大ダメージ！</div>
+            </div>
+          </div>
+
+          <div style="background: rgba(6, 9, 19, 0.7); border-radius: 8px; padding: 14px; margin-top: 16px; border: 1px solid var(--border-color);">
+            <div style="font-weight: 700; font-size: 13px; color: var(--gold-accent); margin-bottom: 6px;">💡 ジンクスの立ち回りステップ</div>
+            <ol style="padding-left: 20px; font-size: 13px; color: var(--text-sub); line-height: 1.7;">
+              <li><strong>序盤：</strong> ミニガン（Q）で丁寧に<span class="wiki-link" onclick="openTerm('cs')">CS</span>を取る。遠くの敵やCSが届かないときはロケット（Q）に切り替えて攻撃！</li>
+              <li><strong>味方SUPが拘束した時：</strong> 味方の<span class="wiki-link" onclick="openTerm('cc')">CC</span>にかかった敵の足元にE（パックンチョ！）を置いて連続拘束！Wと通常攻撃で一気に倒す！</li>
+              <li><strong>集団戦：</strong> 味方タンカーの後ろからロケット（Q）で遠距離攻撃！1人でも倒れたら『テンションMAX!』が発動するので超高速連射で残りの敵を全滅させよう！</li>
+            </ol>
+          </div>
+        </div>
+      `,
+
+      timeline: `
+        <div class="guide-header-card timeline-mode">
+          <div class="guide-title">⏱️ 1試合の流れ（30分のタイムフロー図解）</div>
+          <div class="guide-subtitle">
+            LoLの1試合は「準備 ➔ 序盤（育成） ➔ 中盤（タワー破壊） ➔ 終盤（決着）」の4つのフェーズで進行します！<br>
+            時間の経過ごとに「何を意識すべきか」を順番に確認してみよう！
+          </div>
+        </div>
+
+        <div class="timeline-wrap">
+
+          <!-- ステップ 1 -->
+          <div class="timeline-step">
+            <div class="timeline-node"></div>
+            <span class="step-time-badge">0:00 〜 1:30 【ゲームスタート】</span>
+            <div class="step-header">🛍️ ① 買い物を完了して森の手伝いへ！</div>
+            <div class="step-goal">🎯 目標：遅れずに初期アイテムを買って、味方ジャングルをサポートする！</div>
+            <ul class="step-action-list">
+              <li>本拠地（ファウンテン）で初期装備（『ドランブレード』＋ポーション）を急いで購入！</li>
+              <li>1:30になったら森の味方ジャングラーを少し殴って手伝う（<span class="wiki-link" onclick="openTerm('leash')">リーシュ</span>）。</li>
+              <li>1:38になったら手伝いをやめて自分のBotレーンへ急いで向かおう！</li>
+            </ul>
+            <div class="step-jinx-tip">
+              <span class="jinx-tip-tag">ジンクス(ADC)のコツ</span>
+              <div>初心者はおすすめショップの一番左にある『ドランブレード』と『体力ポーション』を右クリックで買えばバッチリ！</div>
+            </div>
+          </div>
+
+          <!-- ステップ 2 -->
+          <div class="timeline-step">
+            <div class="timeline-node"></div>
+            <span class="step-time-badge">1:30 〜 15:00 【序盤・レーン戦 (Early Game)】</span>
+            <div class="step-header">🌾 ② とにかくCSを稼いでお金を貯める！</div>
+            <div class="step-goal">🎯 目標：無駄死にを避け、確実にラストヒットを取って強くなる！</div>
+            <ul class="step-action-list">
+              <li>目の前の敵ミニオンのHPがミリ残りになったら殴って<span class="wiki-link" onclick="openTerm('cs')">CS（ラストヒット）</span>を取る！</li>
+              <li>川の茂み（<span class="wiki-link" onclick="openTerm('bush')">ブッシュ</span>）に<span class="wiki-link" onclick="openTerm('ward')">ワード</span>を置き、敵の<span class="wiki-link" onclick="openTerm('gank')">ガンク（奇襲）</span>を事前に防ぐ。</li>
+              <li>ゴールドが1300Gほど貯まったら、安全な場所で<span class="wiki-link" onclick="openTerm('recall')">リコール（Bキー）</span>して強力な武器を購入！</li>
+            </ul>
+            <div class="step-jinx-tip">
+              <span class="jinx-tip-tag">ジンクス(ADC)のコツ</span>
+              <div>ミニガン（Q）で攻撃速度を上げてCSを取ろう！マナがあるときはロケット（Q）で遠くのミニオンも取れるよ！</div>
+            </div>
+          </div>
+
+          <!-- ステップ 3 -->
+          <div class="timeline-step">
+            <div class="timeline-node"></div>
+            <span class="step-time-badge">15:00 〜 25:00 【中盤・タワー＆ドラゴン戦 (Mid Game)】</span>
+            <div class="step-header">🏰 ③ タワーを折り、ドラゴンに味方と合流！</div>
+            <div class="step-goal">🎯 目標：味方と合流して目標（タワー・ドラゴン）を奪い取る！</div>
+            <ul class="step-action-list">
+              <li>相手のBotファーストタワーを破壊する！破壊したら中央（MIDレーン）へ移動して味方と合流。</li>
+              <li>マップの川に湧く<span class="wiki-link" onclick="openTerm('dragon')">ドラゴン</span>をチームみんなで倒して、永久バフを獲得する！</li>
+              <li>1人で暗い場所に歩いていくと敵に捕まるので、必ず味方の近くで動こう！</li>
+            </ul>
+            <div class="step-jinx-tip">
+              <span class="jinx-tip-tag">ジンクス(ADC)のコツ</span>
+              <div>中盤からは1人で歩くと即死します！必ず<span class="wiki-link" onclick="openTerm('sup')">サポート</span>かタンカーの隣を歩こう！</div>
+            </div>
+          </div>
+
+          <!-- ステップ 4 -->
+          <div class="timeline-step">
+            <div class="timeline-node"></div>
+            <span class="step-time-badge">25:00 〜 決着 【終盤・集団戦＆勝利 (Late Game)】</span>
+            <div class="step-header">💥 ④ 5vs5の集団戦を制してネクサス破壊！</div>
+            <div class="step-goal">🎯 目標：一番後ろから生き残ってダメージを出し、本拠地を打ち破る！</div>
+            <ul class="step-action-list">
+              <li>5人全員でまとまり、大規模な<span class="wiki-link" onclick="openTerm('teamfight')">集団戦</span>をスタート！</li>
+              <li>ADCは絶対に前へ出ず、目の前に突っ込んできた一番近い敵から順番に落ち着いて撃つ！</li>
+              <li>集団戦に勝利したら、一気に敵のタワーと本拠地（ネクサス）を撃破して『VICTORY（勝利）』！</li>
+            </ul>
+            <div class="step-jinx-tip">
+              <span class="jinx-tip-tag">ジンクス(ADC)のコツ</span>
+              <div>集団戦で敵が1人倒れたらジンクスの『テンションMAX!』発動！超高速の連続ロケットで全滅させよう！</div>
+            </div>
+          </div>
+
+        </div>
+      `,
+
+      top: `
+        <div class="guide-header-card">
+          <div class="guide-title">🛡️ TOP（トップレーナー / 孤高の戦士）</div>
+          <div class="guide-subtitle">
+            マップ上側の1対1レーン！耐久力の高いタンクや武闘派ファイターが殴り合うタイマンの聖地！
+          </div>
+        </div>
+
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">1</div>
+            <div class="point-text"><strong>1対1の駆け引きを楽しむ！</strong><br>相手のスキルを避けて自分のスキルを叩き込もう。</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">2</div>
+            <div class="point-text"><strong>敵<span class="wiki-link" onclick="openTerm('gank')">ガンク</span>に気を付ける！</strong><br>マップ端で助けが来にくいため、<span class="wiki-link" onclick="openTerm('ward')">ワード</span>視界が命！</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">3</div>
+            <div class="point-text"><strong>集団戦の前線に立つ！</strong><br>育ったら圧倒的な硬さで味方アタッカーを守る盾になろう。</div>
+          </div>
+        </div>
+      `,
+
+      jungle: `
+        <div class="guide-header-card">
+          <div class="guide-title">🌲 JGL（ジャングラー / 森の奇襲者）</div>
+          <div class="guide-subtitle">
+            レーンには行かず、森の中のモンスターを狩りながら全レーンへ<span class="wiki-link" onclick="openTerm('gank')">ガンク（奇襲）</span>を仕掛ける司令塔！
+          </div>
+        </div>
+
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">1</div>
+            <div class="point-text"><strong>森のモンスターでレベルを上げる！</strong><br>スマイト（呪文）を使って効率よく狩ろう。</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">2</div>
+            <div class="point-text"><strong>困っているレーンに<span class="wiki-link" onclick="openTerm('gank')">ガンク</span>！</strong><br>草むらに潜んで味方と一緒に敵を挟み撃ち！</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">3</div>
+            <div class="point-text"><strong><span class="wiki-link" onclick="openTerm('dragon')">ドラゴン</span>を確保する！</strong><br>大型モンスターを狩ってチーム全体に強力なバフを与えよう。</div>
+          </div>
+        </div>
+      `,
+
+      mid: `
+        <div class="guide-header-card">
+          <div class="guide-title">⚡ MID（ミッドレーナー / マップの中心）</div>
+          <div class="guide-subtitle">
+            マップ真ん中の最短レーン！高い魔法火力を持つメイジや一瞬で敵を倒すアサシンが活躍！
+          </div>
+        </div>
+
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">1</div>
+            <div class="point-text"><strong>素早くミニオンを処理！</strong><br>スキルを使って波を一気に押し込もう。</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">2</div>
+            <div class="point-text"><strong>他レーンへ助けに行く！</strong><br>中央にいる強みを活かして、TopやBotへ助けに行こう（ローム）。</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">3</div>
+            <div class="point-text"><strong>圧倒的火力で敵を撃破！</strong><br>集団戦で敵の後衛アタッカーを崩壊させよう。</div>
+          </div>
+        </div>
+      `,
+
+      sup: `
+        <div class="guide-header-card">
+          <div class="guide-title">🤝 SUP（サポート / チームの守護神）</div>
+          <div class="guide-subtitle">
+            <span class="wiki-link" onclick="openTerm('adc')">ADC</span>とペアを組み、CSは譲って視界確保・味方の保護・敵の妨害に専念するチームの要！
+          </div>
+        </div>
+
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">1</div>
+            <div class="point-text"><strong>ADCを全力で守る！</strong><br>回復・シールドや敵への<span class="wiki-link" onclick="openTerm('cc')">CC</span>で相棒を絶対に死なせない！</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">2</div>
+            <div class="point-text"><strong><span class="wiki-link" onclick="openTerm('ward')">ワード</span>で視界をコントロール！</strong><br>マップの重要地点を明るく照らして敵の動きを看破！</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">3</div>
+            <div class="point-text"><strong>敵を捕まえてキルチャンスを作る！</strong><br>フックやスタンで敵を捕まえて味方に倒してもらおう。</div>
+          </div>
+        </div>
+      `,
+
+      basics: `
+        <div class="guide-header-card">
+          <div class="guide-title">🔰 LoL勝率がグンと上がる3つの超基本</div>
+          <div class="guide-subtitle">
+            操作に慣れていない初心者でも、この3つを守るだけで一気に試合が楽しくなり、勝率が上がります！
+          </div>
+        </div>
+
+        <div class="points-grid">
+          <div class="point-card">
+            <div class="point-num">1</div>
+            <div class="point-text"><strong>死なないことが最大の貢献！</strong><br>LoLは倒されると相手にお金を与えてしまいます。「危ない」と思ったら引くのが一番！</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">2</div>
+            <div class="point-text"><strong>ミニマップをときどき見る！</strong><br>画面右下のミニマップで敵の姿を確認。<span class="wiki-link" onclick="openTerm('ward')">ワード</span>を置いて敵を見つけよう！</div>
+          </div>
+          <div class="point-card">
+            <div class="point-num">3</div>
+            <div class="point-text"><strong>困ったら味方と一緒に動く！</strong><br>1人で暗い場所に行くと危険！後半は味方の後ろをついていこう。</div>
+          </div>
+        </div>
+      `
+    };
+
+    // ----------------------------------------------------
+    // 3. スクリプト制御ロジック
+    // ----------------------------------------------------
+    let currentCategory = 'all';
+    let activeTermId = 'adc'; // デフォルトアクティブ用語
+
+    // 初期化処理
+    window.addEventListener('DOMContentLoaded', () => {
+      renderWikiList();
+      selectTerm('adc'); // デフォルトADC用語表示
+      renderGuide('adc'); // デフォルトADCガイド表示
     });
 
-    // 用語リストの描画
-    function renderTermList() {
-      const listContainer = document.getElementById("termList");
-      const query = document.getElementById("searchInput").value.toLowerCase();
-      listContainer.innerHTML = "";
-
-      const filtered = wikiData.filter(item => {
-        const matchesCategory = currentCategory === "all" || item.category === currentCategory;
-        const matchesQuery = item.name.toLowerCase().includes(query) || 
-                             item.en.toLowerCase().includes(query) || 
-                             item.summary.toLowerCase().includes(query);
-        return matchesCategory && matchesQuery;
+    // レーン / タブ選択
+    function selectLane(laneKey, btnElement) {
+      // ボタンアクティブスタイル切り替え
+      const btns = document.querySelectorAll('.lane-btn');
+      btns.forEach(b => {
+        b.classList.remove('active', 'active-adc', 'active-timeline');
       });
 
-      if (filtered.length === 0) {
-        listContainer.innerHTML = `<div style="padding: 20px; text-align: center; color: var(--text-muted); font-size: 13px;">該当する用語が見つかりません</div>`;
-        return;
+      if (laneKey === 'adc') {
+        btnElement.classList.add('active', 'active-adc');
+      } else if (laneKey === 'timeline') {
+        btnElement.classList.add('active', 'active-timeline');
+      } else {
+        btnElement.classList.add('active');
       }
 
-      filtered.forEach(item => {
-        const el = document.createElement("div");
-        el.className = `term-item ${item.id === selectedTermId ? 'active' : ''}`;
-        el.onclick = () => selectTerm(item.id);
-        el.innerHTML = `
-          <div class="term-item-top">
-            <span class="term-item-name">${item.name}</span>
-            <span class="term-badge ${item.badge}">${item.categoryName}</span>
-          </div>
-          <div class="term-item-sub">${item.summary}</div>
-        `;
-        listContainer.appendChild(el);
-      });
+      renderGuide(laneKey);
     }
 
-    // 用語選択
-    function selectTerm(id) {
-      selectedTermId = id;
-      renderTermList();
-      showTermDetail(id);
-      
-      // スマホ表示時に詳細へスムーズスクロール
-      if (window.innerWidth <= 860) {
-        document.getElementById("wikiMain").scrollIntoView({ behavior: 'smooth' });
-      }
+    // ガイドコンテンツ描画
+    function renderGuide(laneKey) {
+      const container = document.getElementById('guideContent');
+      container.innerHTML = laneGuides[laneKey] || laneGuides.adc;
     }
 
-    // 詳細画面の表示
-    function showTermDetail(id) {
-      const item = wikiData.find(d => d.id === id);
-      if (!item) return;
+    // 右側Wiki用語選択（インラインリンククリック時・一覧クリック時共有）
+    function openTerm(termId) {
+      selectTerm(termId);
+    }
 
-      const detailView = document.getElementById("detailView");
-      detailView.innerHTML = `
-        <div class="detail-header">
-          <div class="detail-tags">
-            <span class="term-badge ${item.badge}">${item.categoryName}</span>
-            <span class="detail-en">${item.en}</span>
+    function selectTerm(termId) {
+      const term = wikiTerms.find(t => t.id === termId);
+      if (!term) return;
+
+      activeTermId = termId;
+
+      // 1. 右上アクティブカード更新
+      const display = document.getElementById('activeWikiDisplay');
+      display.innerHTML = `
+        <div class="wiki-detail-card">
+          <div class="detail-tag-row">
+            <span class="detail-badge ${term.badgeClass}">${term.categoryName}</span>
+            <span class="detail-en-name">${term.en}</span>
           </div>
-          <h2 class="detail-title">${item.name}</h2>
-          <div class="detail-summary">${item.summary}</div>
-        </div>
-
-        <div class="section-title">詳しい解説・ポイント</div>
-        <div class="detail-body">${item.details}</div>
-
-        <div class="example-box">
-          <div class="example-title">💬 実際の試合での使われ方・会話例</div>
-          <div class="example-text">${item.example}</div>
-        </div>
-
-        ${item.warning ? `
-          <div class="warning-box">
-            <strong>⚠️ ここに注意！</strong><br>${item.warning}
-          </div>
-        ` : ''}
-
-        <div class="section-title">関連する用語</div>
-        <div class="related-wrap">
-          ${item.related.map(relName => {
-            const relItem = wikiData.find(d => d.name.includes(relName) || d.en.toLowerCase().includes(relName.toLowerCase()));
-            if (relItem) {
-              return `<button class="related-chip" onclick="selectTerm('${relItem.id}')">${relName} →</button>`;
-            } else {
-              return `<span class="related-chip" style="cursor: default; opacity: 0.7;">${relName}</span>`;
-            }
-          }).join('')}
+          <div class="detail-term-name">${term.name}</div>
+          <div class="detail-summary-box">${term.summary}</div>
+          <div class="detail-desc">${term.details}</div>
+          ${term.example ? `<div class="detail-example">💬 <strong>会話例:</strong> ${term.example}</div>` : ''}
+          ${term.warning ? `<div style="font-size:12px; color:#f87171; background:rgba(232,64,87,0.1); padding:8px 12px; border-radius:6px; border:1px solid rgba(232,64,87,0.2);">⚠️ <strong>初心者の注意点:</strong> ${term.warning}</div>` : ''}
         </div>
       `;
+
+      // 2. リストのアクティブ切り替え
+      const items = document.querySelectorAll('.term-item');
+      items.forEach(item => {
+        if (item.dataset.id === termId) {
+          item.classList.add('active');
+          item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        } else {
+          item.classList.remove('active');
+        }
+      });
     }
 
-    // カテゴリ切り替え
+    // 用語一覧リストのレンダリング
+    function renderWikiList() {
+      const container = document.getElementById('termListSection');
+      const searchVal = document.getElementById('searchInput').value.toLowerCase();
+
+      const filtered = wikiTerms.filter(t => {
+        const matchCat = currentCategory === 'all' || t.category === currentCategory;
+        const matchSearch = t.name.toLowerCase().includes(searchVal) || 
+                            t.en.toLowerCase().includes(searchVal) || 
+                            t.summary.toLowerCase().includes(searchVal);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById('wiki-count-label').textContent = `該当 ${filtered.length} / 全 ${wikiTerms.length} 件`;
+
+      container.innerHTML = filtered.map(t => `
+        <div class="term-item ${t.id === activeTermId ? 'active' : ''}" data-id="${t.id}" onclick="selectTerm('${t.id}')">
+          <div class="term-item-title">${t.name}</div>
+          <span class="detail-badge ${t.badgeClass}">${t.categoryName}</span>
+        </div>
+      `).join('');
+    }
+
+    // カテゴリフィルター
     function setCategory(cat, btn) {
       currentCategory = cat;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderTermList();
+      const btns = document.querySelectorAll('.filter-btn');
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderWikiList();
     }
 
     // 検索フィルター
-    function filterTerms() {
-      renderTermList();
+    function filterWiki() {
+      renderWikiList();
     }
   </script>
 </body>
